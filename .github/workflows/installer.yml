@@ -35,7 +35,7 @@ jobs:
         run: |
           import subprocess, sys
           suffix = '.exe' if sys.platform == 'win32' else ''
-          subprocess.run(['installer/native/Spill-pa-norsk/Spill-pa-norsk' + suffix, '--smoke-test'], check=True, timeout=90)
+          subprocess.run(['installer/native/LilGatorGame-Norsk/Spill-pa-norsk' + suffix, '--smoke-test'], check=True, timeout=90)
       - uses: actions/upload-artifact@v4
         with:
           name: lil-gator-installer-${{ matrix.os }}

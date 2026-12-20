@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,base64,hashlib,json,shutil,subprocess,sys,zipfile,importlib.metadata,tarfile
 from fetch_inputs import fetch
 ROOT=Path(__file__).resolve().parent
-VERSION='0.3.0'
+VERSION='0.3.1'
 
 def gui_notices(app, out):
     entries = fetch('gui-sources.lock.json')
@@ -88,10 +88,10 @@ if sys.platform.startswith('linux'):
     a.binaries = [e for e in a.binaries if not e[1].startswith(('/lib/', '/usr/lib/')) or 'libpython' in e[0] or e[2] == 'EXTENSION']
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name='Spill-pa-norsk', debug=False, strip=False, upx=False, console=False)
-coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name='Spill-pa-norsk')
+coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name='LilGatorGame-Norsk')
 """, encoding='utf-8')
     subprocess.run([sys.executable,'-m','PyInstaller','--noconfirm','--clean','--distpath',str(ROOT/'native'),'--workpath',str(ROOT/'build'),str(spec)],check=True)
-    app=ROOT/'native/Spill-pa-norsk'
+    app=ROOT/'native/LilGatorGame-Norsk'
     # Distribution/source material outside the executable for easy access and replacement.
     shutil.copytree(bundle/'licenses',app/'licenses',dirs_exist_ok=True)
     shutil.copytree(bundle/'sources',app/'sources',dirs_exist_ok=True)

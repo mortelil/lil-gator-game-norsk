@@ -1,8 +1,10 @@
-# Lil Gator Game på norsk – grafisk installatør v0.3.0
+# Lil Gator Game på norsk – grafisk installatør v0.3.1
 
 Dette er en forhåndsutgave for Steam-bygg 22215268, Windows x64 og Windows-utgaven via Proton på Linux. Programmet installerer den samme språkmodden som v0.2.0. Vanlig spilløkt med grafikk på Windows og Steam Deck er ikke ferdig testet.
 
 ## Åpne programmet
+
+Pakken pakkes ut til mappa `LilGatorGame-Norsk`.
 
 - Windows: Pakk ut hele ZIP-pakken. Åpne Spill-pa-norsk.exe i den utpakkede mappa.
 - Linux: Pakk ut hele .tar.gz-pakken og åpne Spill-pa-norsk. Hvis filbehandleren spør, velg å kjøre programmet. Krever et moderne Linux-system med glibc 2.35 eller nyere og nødvendige Qt/X11- eller Wayland-systembiblioteker. SteamOS må prøves før vi lover støtte.

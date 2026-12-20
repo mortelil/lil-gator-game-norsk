@@ -2,12 +2,28 @@
 from pathlib import Path
 import sys
 import os
-from PySide6.QtCore import QThread, Signal, QTimer, Qt
+from PySide6.QtCore import QThread, Signal, QTimer, Qt, QEvent
 from PySide6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
-    QPushButton, QLineEdit, QFileDialog, QCheckBox, QMessageBox, QProgressBar, QComboBox)
+    QPushButton, QLineEdit, QFileDialog, QCheckBox, QMessageBox, QProgressBar, QComboBox, QSizePolicy)
 from core import Installer, discover_games
 
 BUNDLE = Path(__file__).resolve().parent/'bundle'
+
+class WrappedHelp(QLabel):
+    """Keep every wrapped line visible with desktop font and scaling settings."""
+    def __init__(self, text):
+        super().__init__(text)
+        self.setWordWrap(True)
+        self.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Minimum)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.setMinimumHeight(max(0, self.heightForWidth(self.width())))
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event.type() == QEvent.FontChange:
+            self.setMinimumHeight(max(0, self.heightForWidth(self.width())))
 
 class Task(QThread):
     result = Signal(bool, str)
@@ -26,7 +42,7 @@ class Window(QWidget):
         self.engine = Installer(bundle)
         self.task = None
         self.setWindowTitle('Spill på norsk')
-        self.resize(660, 620 if sys.platform.startswith('linux') else 470)
+        self.resize(720, 720 if sys.platform.startswith('linux') else 540)
         self.setMinimumWidth(540)
         box = QVBoxLayout(self); box.setContentsMargins(28, 24, 28, 24); box.setSpacing(14)
         brand = QLabel('SPILL PÅ NORSK'); box.addWidget(brand)
@@ -46,7 +62,7 @@ class Window(QWidget):
         self.valid=False;self.installed=False
         if sys.platform.startswith('linux'):
             label=QLabel('Steam / Proton');font=label.font();font.setBold(True);label.setFont(font);box.addWidget(label)
-            help=QLabel('Bruk Windows-utgaven av spillet via Proton. Etter installasjon: Åpne Steam → Egenskaper → Generelt → Startalternativer. Hvis feltet er tomt, lim inn linja nedenfor. Har du egne valg, behold dem og legg winhttp=n,b til eksisterende WINEDLLOVERRIDES. Ikke legg til en ny %command%. Programmet endrer ikke Steam-innstillingene.');help.setWordWrap(True);box.addWidget(help)
+            help=WrappedHelp('Bruk Windows-utgaven av spillet via Proton. Etter installasjon: Åpne Steam → Egenskaper → Generelt → Startalternativer. Hvis feltet er tomt, lim inn linja nedenfor. Har du egne valg, behold dem og legg winhttp=n,b til eksisterende WINEDLLOVERRIDES. Ikke legg til en ny %command%. Programmet endrer ikke Steam-innstillingene.');help.setWordWrap(True);box.addWidget(help)
             command=QHBoxLayout();text=QLineEdit('WINEDLLOVERRIDES="winhttp=n,b" %command%');text.setReadOnly(True);text.setAccessibleName('Proton-startalternativ');command.addWidget(text)
             copy=QPushButton('Kopier');copy.clicked.connect(lambda: QApplication.clipboard().setText(text.text()));command.addWidget(copy);box.addLayout(command)
         foot=QLabel('BepInEx og andre modder beholdes når norsk fjernes.\nForhåndsutgave · '+self.engine.game['version']);foot.setWordWrap(True);box.addWidget(foot)
