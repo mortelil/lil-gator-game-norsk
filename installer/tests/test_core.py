@@ -7,7 +7,7 @@ import core
 class InstallerTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
-        self.root=Path(self.tmp.name);self.bundle=self.root/'bundle';self.game=self.root/'game';self.game.mkdir()
+        self.root=Path(self.tmp.name).resolve();self.bundle=self.root/'bundle';self.game=self.root/'game';self.game.mkdir()
         (self.game/'Game.exe').write_bytes(b'exe');(self.game/'original').write_bytes(b'original')
         self.content={'winhttp.dll':b'loader','doorstop_config.ini':b'config','BepInEx/core/BepInEx.dll':b'core','BepInEx/plugins/Norsk/lang.txt':b'norsk'}
         self.manifest={'id':'test','version':'1','title':'Test','build':'42','executable':'Game.exe','language_help':'Velg norsk.','steam_id':'42','steam_folder':'Test','game_checks':{'original':core.digest(b'original')},'conflicts':['version.dll'],'files':{n:{'sha256':core.digest(v),'kind':'translation' if '/plugins/' in n else 'loader'} for n,v in self.content.items()}}
