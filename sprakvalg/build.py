@@ -49,5 +49,5 @@ if __name__=='__main__':
     with zipfile.ZipFile('lil-gator-game-norsk-v0.2.0.zip','w',zipfile.ZIP_DEFLATED) as z:
         for name in ['LilGatorNorsk.dll','nb.tsv','build.txt']:
             z.write(out/name,(out/name).relative_to(root/'out'))
-        for name in ['LICENSE','LICENSES/MIT.txt','LICENSES/CC0-1.0.txt']:z.write(prosjekt.ROOT/name,name)
+        for name in ['LICENSE']:z.write(prosjekt.ROOT/name,name)
         z.write('LES-MEG.md')

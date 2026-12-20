@@ -24,7 +24,7 @@ out=ROOT/'dist'
 out.mkdir(exist_ok=True)
 path=out/'lil-gator-game-norsk-v0.1.0.zip'
 with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED) as z:
-    for f in ['prosjekt.py','requirements.txt','patch.json','LESMEG.txt','README.md','LICENSE','LICENSES/MIT.txt','LICENSES/CC0-1.0.txt']:
+    for f in ['prosjekt.py','requirements.txt','patch.json','LESMEG.txt','README.md','LICENSE']:
         z.write(ROOT/f,f)
 (out/'SHA256SUMS.txt').write_text(sha(path.read_bytes())+'  '+path.name+'\n',encoding='utf8')
 print(len(changes), 'tekster kontrollert.',path.name)
