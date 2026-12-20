@@ -17,3 +17,13 @@
 !/sprakvalg/*.py
 !/sprakvalg/*.sh
 !/sprakvalg/*.md
+!/installer/
+!/installer/*.py
+!/installer/*.json
+!/installer/*.txt
+!/installer/*.md
+!/installer/tests/
+!/installer/tests/*.py
+!/.github/workflows/
+!/.github/workflows/*.yml
+!/.gitattributes
