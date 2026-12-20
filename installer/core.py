@@ -27,7 +27,7 @@ def safe_path(root, relative):
     current = root
     for part in parts:
         current = current / part
-        if current.is_symlink():
+        if current.is_symlink() or current.is_junction():
             raise InstallError(f'Kan ikke endre symbolske lenker: {relative}')
     return current
 

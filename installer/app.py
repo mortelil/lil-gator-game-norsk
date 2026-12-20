@@ -58,7 +58,7 @@ class Window(QWidget):
     def discover(self):
         games=discover_games(self.engine.game)
         self.detected.addItems([str(p) for p in games])
-        self.detected.setVisible(bool(games))
+        self.detected.setVisible(len(games) > 1)
         if games:
             self.path.setText(str(games[0]));self.inspect()
         else:
