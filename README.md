@@ -7,6 +7,8 @@ Spill med norske samtaler, oppdrag og menyer. Du kan bytte språk mens du spille
 **Spillutgave** · Steam · Windows x64 eller Proton<br>
 **Du trenger** · Steam-bygg 22215268 og [BepInEx 5 for Mono](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6) (Windows x64).
 
+![Lil Gator Game – Startmeny med norske innstillinger](skjermbilde.png)
+
 ## Slik kommer du i gang
 
 1. Lukk spillet og [sett opp BepInEx](sprakvalg/LES-MEG.md) i mappa med `Lil Gator Game.exe`.
