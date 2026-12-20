@@ -1,3 +1,13 @@
+# Felles installatør – v0.3.2
+
+Kontrollert 21. desember 2026:
+
+- Fellesmotoren har 43 automatiske tester for filkontroll, installasjon, fjerning, tilbakeføring, genererte språkfiler, varianter og GUI.
+- Installert med tidligere motor, kontrollert og reinstallert med fellesmotoren, deretter fjernet i en isolert kopi av spillets kontrollerte filer. Originalfilene var uendret, og BepInEx ble beholdt.
+- Felleskoden er låst som Git-submodul; spillerne får fortsatt en komplett offline-pakke og en separat ZIP med kun oversettelsen.
+
+Tidligere testing av selve språktillegget og plattformbegrensninger er dokumentert nedenfor.
+
 # Teststatus – installatør v0.3.0
 
 Kontrollert 20. desember 2026.
@@ -10,4 +20,4 @@ Kontrollert 20. desember 2026.
 
 GitHub Actions bygger på Windows og Ubuntu 22.04 og starter den ferdige programfila uten å installere noe i et spill. Se siste vellykkede kjøring for den aktuelle commit-en før distribusjon.
 
-Gjenstår: en vanlig spilløkt etter installasjon på Windows og Linux/Proton, manuell oppstart på Steam Deck, og kontroll av hvordan Windows SmartScreen presenterer det usignerte programmet. Andre spill er ikke koblet til installatøren ennå. Automatisk gjenoppretting etter strømbrudd er ikke implementert.
+Gjenstår: en vanlig spilløkt etter installasjon på Windows og Linux/Proton, manuell oppstart på Steam Deck, og kontroll av hvordan Windows SmartScreen presenterer det usignerte programmet. Automatisk gjenoppretting etter strømbrudd er ikke implementert.
