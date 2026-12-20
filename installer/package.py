@@ -69,8 +69,8 @@ def prepare():
     (bundle/'THIRD-PARTY-NOTICES.txt').write_text('BepInEx 5.4.23.6 og biblioteker: se licenses/. UnityDoorstop 4.6.0: LGPL-2.1, komplett oppstrøms kildearkiv i sources/.\nDisse komponentene beholder sine egne lisenser og er ikke underlagt oversettelsens distribusjonsvilkår.\n\n'+json.dumps(entries,indent=2)+'\n',encoding='utf-8')
     out=ROOT.parent/'dist';out.mkdir(exist_ok=True)
     with zipfile.ZipFile(out/f'lil-gator-game-norsk-v{VERSION}-kun-oversettelsen.zip','w',zipfile.ZIP_DEFLATED) as z:
-        for p in sorted(plugin.iterdir()):z.write(p,p.relative_to(payload))
-        z.write(ROOT.parent/'sprakvalg/LES-MEG.md','LES-MEG.md');z.write(ROOT.parent/'LICENSE','LICENSE')
+        for p in sorted(plugin.iterdir()):z.writestr(zipfile.ZipInfo(p.relative_to(payload).as_posix()),p.read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
+        z.writestr(zipfile.ZipInfo('LES-MEG.md'),(ROOT.parent/'sprakvalg/LES-MEG.md').read_bytes(),compress_type=zipfile.ZIP_DEFLATED);z.writestr(zipfile.ZipInfo('LICENSE'),(ROOT.parent/'LICENSE').read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
     print('Kontrollert 5427 tekster. Offline-pakke og oversettelses-ZIP klare.')
     return bundle,out
 
@@ -81,10 +81,11 @@ def build():
 # Widgets-only UI: discard optional plugins that pull in unrelated Qt modules.
 blocked = ('qt6qml', 'qt6quick', 'qt6virtualkeyboard', 'qt6pdf', 'qvirtualkeyboard', 'qpdf')
 a.binaries = [entry for entry in a.binaries if not any(x in entry[0].lower() for x in blocked)]
+a.datas = [entry for entry in a.datas if not any(x in entry[0].lower() for x in blocked)]
 # Use host desktop libraries on Linux; do not redistribute arbitrary distro libraries.
 import sys
 if sys.platform.startswith('linux'):
-    a.binaries = [e for e in a.binaries if not e[1].startswith(('/lib/', '/usr/lib/')) or 'libpython' in e[0]]
+    a.binaries = [e for e in a.binaries if not e[1].startswith(('/lib/', '/usr/lib/')) or 'libpython' in e[0] or e[2] == 'EXTENSION']
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name='Spill-pa-norsk', debug=False, strip=False, upx=False, console=False)
 coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name='Spill-pa-norsk')

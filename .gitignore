@@ -26,3 +26,4 @@
 !/installer/tests/*.py
 !/.github/workflows/
 !/.github/workflows/*.yml
+!/.gitattributes
