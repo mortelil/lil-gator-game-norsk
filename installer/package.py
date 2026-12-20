@@ -108,6 +108,8 @@ coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name='Spill-pa-
     license=Path(sysconfig.get_path('stdlib'))/'LICENSE.txt'
     if license.exists():shutil.copyfile(license,app/'licenses/Python.txt')
     gui_notices(app, out)
+    for required in ('Python-3.12-LICENSE.txt','OpenSSL-3.0-LICENSE.txt','OpenSSL-3.5-LICENSE.txt','BepInEx-MIT.txt','Doorstop-LGPL-2.1.txt','Installer-MIT.txt','Qt-INFO.txt'):
+        assert (app/'licenses'/required).is_file(), 'Mangler lisens: '+required
     platform='windows-x64' if sys.platform=='win32' else 'linux-x64'
     ext='zip' if sys.platform=='win32' else 'gztar'
     shutil.make_archive(str(out/f'lil-gator-game-norsk-v{VERSION}-{platform}'),ext,root_dir=app.parent,base_dir=app.name)
