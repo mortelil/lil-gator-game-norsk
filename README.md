@@ -9,7 +9,7 @@ Spill med norske samtaler, oppdrag og menyer. Du kan bytte språk mens du spille
 **Spillutgave** · Steam-bygg 22215268 · Windows x64 eller Windows-utgaven via Proton på Linux.<br>
 **Alt du trenger følger med** · Installatøren inkluderer BepInEx og oversettelsen. Du trenger ikke installere Python eller andre verktøy selv.
 
-![Lil Gator Game – Startmeny med norske innstillinger](skjermbilde.png)
+![Lil Gator Game – Andromeda: «hvis du mener det du sier, så slå ut disse rommonstrene!»](skjermbilde.png)
 
 ## Slik kommer du i gang
 
