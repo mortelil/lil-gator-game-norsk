@@ -1,6 +1,3 @@
-Lil Gator Game på bokmål • v0.1.0 • forhåndsutgave
-Lukk spillet. Les README.md i et tekstprogram før installasjon.
-Du trenger Steam-bygg 22215268 og Python med UnityPy.
-Kjør prosjekt.py installer med Python i miljøet beskrevet i README.md.
-Velg engelsk i spillet. Behold mappen og avinstaller før oppdatering.
-Uoffisiell oversettelse uten garanti. Se LICENSE og LICENSES/.
+Lil Gator Game på bokmål v0.2.0
+Se README.md for nedlasting og installasjon av språkmodden.
+prosjekt.py i rotmappen er den eldre patcheren. Ikke kombiner metodene.

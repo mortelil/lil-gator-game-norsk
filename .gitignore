@@ -12,3 +12,8 @@
 !/bygg.py
 !/requirements.txt
 !/LESMEG.txt
+!/sprakvalg/
+!/sprakvalg/*.cs
+!/sprakvalg/*.py
+!/sprakvalg/*.sh
+!/sprakvalg/*.md

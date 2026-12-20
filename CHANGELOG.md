@@ -1,5 +1,9 @@
 # Endringer
 
+## v0.2.0 – forhåndsutgave med eget språkvalg
+
+Norsk bokmål kan velges ved siden av alle seks originalspråkene. BepInEx 5 laster oversettelsen i minnet. Avinstaller v0.1.0 før overgang.
+
 ## v0.1.0 – første forhåndsutgave
 
 Prosjektet hadde ingen tidligere utgivelsesversjon. Vi starter med 0.1.0

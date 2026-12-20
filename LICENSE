@@ -1,7 +1,7 @@
 mortelil, 2026
 
-Egen programkode i prosjekt.py og bygg.py tilbys under MIT (LICENSES/MIT.txt).
-For egne rettigheter i norske oversettelsesbidrag i patch.json og i
+Egen programkode i prosjekt.py, bygg.py og sprakvalg/ tilbys under MIT (LICENSES/MIT.txt).
+For egne rettigheter i norske oversettelsesbidrag i patch.json og generert nb.tsv samt i
 dokumentasjonen, inkludert feilmalene, gjelder CC0 1.0 Universal
 (LICENSES/CC0-1.0.txt) så langt disse rettighetene kan frigis.
 

@@ -1,44 +1,46 @@
 # 🇳🇴 Lil Gator Game – Norsk oversettelse
 
-**[Last ned v0.1.0 fra GitHub Releases](https://github.com/mortelil/lil-gator-game-norsk/releases/tag/v0.1.0)** – velg `lil-gator-game-norsk-v0.1.0.zip` for bokmål i menyer, dialog, oppdrag, Nytt spill+ og UG. «Source code» er GitHubs automatiske kildearkiver.
+**[Last ned v0.2.0 fra GitHub Releases](https://github.com/mortelil/lil-gator-game-norsk/releases/tag/v0.2.0)** – velg **lil-gator-game-norsk-v0.2.0.zip**. «Source code» er kildearkiver for utviklere.
 
-Dette er en uoffisiell forhåndsutgave for [Lil Gator Game på Steam](https://store.steampowered.com/app/1586800/Lil_Gator_Game/), bygg **22215268** med Windows-ressurser (StandaloneWindows64). Du trenger egen spillkopi. Alle 5 646 tekstfelt er gjennomgått og korrekturlest. 5 427 er oversatt, mens 219 blant annet beholder navn, lyder og pauser. Andre språk er bevart.
+Velg **Norsk bokmål** direkte i spillets språkmeny. Alle seks originalspråk er tilgjengelige uten omstart. Oversettelsen dekker menyer, dialog, oppdrag, gjenstander, Nytt spill+ og UG. Alle 5 646 felt er gjennomgått. 5 427 er oversatt og 219 beholdt, blant annet navn og lyder.
 
-Pakken er installert og fjernet på en lokal testkopi under Linux. Selve spillet er ikke prøvespilt. Windows, SteamOS/Steam Deck og kjøring med Proton er ikke verifisert. Andre spillutgaver og konsoller er ikke støttet.
+**Forhåndsutgave.** Testet i spillprosessen uten grafikk under Wine fra Proton 11.0, med en separat testmodul som simulerte PC-svaret på Steam Deck-sjekken. Språkbytte, omstart og fjerning besto. Vanlig spilling gjennom Steam på Windows og SteamOS, visuell kontroll og en DLC-økt gjenstår.
 
-## Slik installerer du
 
-1. Lukk spillet. Finn spillet i Steam-biblioteket, høyreklikk og velg **Egenskaper → Installerte filer → Bla gjennom**. Kopier mappestien. I mappen skal du se `Lil Gator Game_Data/StreamingAssets/aa/StandaloneWindows64`. Ta gjerne en ekstra kopi av filen som begynner med `duplicateassetisolation_assets_all_` utenfor spillmappen. Programmet tar også sikkerhetskopi automatisk.
-2. Pakk ut hele ZIP-filen i en egen skrivbar mappe utenfor spillet. Behold den til avinstallasjon. Åpne en terminal i den utpakkede mappen med `prosjekt.py`. Du trenger [Python 3](https://www.python.org/downloads/) med venv og pip (testet med 3.14) og nett for avhengighetene. På Steam Deck bruker du skrivebordsmodus. Hvis Python-verktøy mangler, kan du bruke en Distrobox med tilgang til spillmappen.
-3. Kjør én linje om gangen. Erstatt eksempelstien med mappen fra trinn 1. Bruk samme ZIP på alle plattformer.
+Uoffisiell språkmod for Steam-bygg 22215268 (Windows x64, også via Proton). Krever en ren spillkopi og BepInEx 5 for Mono. Ingen spillfiler følger med. Verktøyet leser originalpakken og bruker en separat norsk tabell i minnet.
 
-**Linux og SteamOS** med eksempel for standardbiblioteket
+## Før du installerer
 
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python prosjekt.py installer --spill "$HOME/.steam/steam/steamapps/common/Lil Gator Game"
+Lukk spillet. I Steam, høyreklikk på spillet og velg Egenskaper → Installerte filer → Bla gjennom. Bruk mappen der Lil Gator Game.exe ligger. Ta vare på eventuelle eksisterende modfiler og startalternativer.
+
+Har du installert v0.1.0, bruk den utpakkede gamle patchens Python-miljø og kjør den gamle kommandoen med `avinstaller` i stedet for `installer`. Se [gammel veiledning](https://github.com/mortelil/lil-gator-game-norsk/blob/v0.1.0/README.md). Ikke bland metodene. Ved feil spillversjon avviser modden oppstart av norsk. Ikke overskriv en sikkerhetskopi.
+
+## Windows
+
+1. Har du allerede fungerende BepInEx 5 x64 for Mono, behold det. Ellers pakk ut **BepInEx_win_x64_5.4.23.6.zip** fra [BepInEx](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6) ved siden av spillets exe. Stopp ved konflikt med en annen laster eller eksisterende winhttp.dll.
+2. Fra testpakken kopierer du kun mappen **LilGatorNorsk** med alle tre filene til `BepInEx/plugins/`. Ikke erstatt hele BepInEx-mappen. Filen skal ligge i `BepInEx/plugins/LilGatorNorsk/LilGatorNorsk.dll`.
+3. Start spillet via Steam. Ved problemer se etter «Norsk bokmål klar» i BepInEx/LogOutput.log.
+
+## SteamOS og Proton
+
+I skrivebordsmodus, følg Windows-trinn 1–2 med samme Windows-pakke. I Steam → Egenskaper → Generelt → Startalternativer, bruk følgende hvis feltet er tomt.
+
+```
+WINEDLLOVERRIDES="winhttp=n,b" %command%
 ```
 
-**Windows** i PowerShell med Python-starteren og eksempelsti
+Har du egne valg, behold dem og legg til winhttp i eksisterende overstyringer. Unngå doble %command%. Hvis BepInEx allerede fungerer, behold oppsettet. Se [Proton/Wine](https://docs.bepinex.dev/articles/advanced/proton_wine.html) og [installasjon](https://docs.bepinex.dev/articles/user_guide/installation/index.html).
 
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe prosjekt.py installer --spill "C:\Program Files (x86)\Steam\steamapps\common\Lil Gator Game"
-```
+## Språk og fjerning
 
-4. Vent på «Ferdig installer». Start spillet og velg engelsk, som kan stå som «norsk bokmål». Se etter «INNSTILLINGER» eller «Nytt spill». Du trenger ikke starte en ny lagring.
+Åpne språkvalget i innstillingene og bla ett hakk til venstre fra engelsk eller til høyre fra japansk. Velg **Norsk bokmål**. Velg engelsk igjen med ett hakk til høyre. Byttet skjer uten omstart. Åpne allerede viste dialoger og oppdragsvinduer på nytt ved behov. Spillet lagrer engelsk for norsk, mens BepInEx/config/mortelil.lilgator.norsk.cfg husker forskjellen.
 
-## Fjerne, oppdatere eller rette feil
+For å deaktivere, lukk spillet og flytt bare LilGatorNorsk ut av plugins. Hvis norsk var valgt, brukes engelsk når spillets innstillinger er lagret. Flytt eventuelt også den nevnte cfg-filen for å nullstille valget. La andre modder og deres startalternativer stå. Ingen endring i spillpakken trenger å reverseres.
 
-Lukk spillet. Kjør siste kommandolinje for plattformen din igjen med `avinstaller` i stedet for `installer`. Da gjenopprettes den opprinnelige pakken fra `.norsk-patch` ved siden av spillfilen. Verktøyet berører ingen lagringer. Avinstaller før du oppdaterer spillet eller oversettelsen. Bruk deretter en versjon som passer til spillbygget.
-
-- Fortsatt engelsk? Sjekk språk og spillmappe. En Steam-oppdatering kan ha fjernet endringene. Ved feil versjon eller endret installasjon stopper verktøyet. Ikke tving inn en eldre pakke.
-- Ved oppstartsfeil, prøv avinstallasjon. Om det ikke går, bruk Steams kontroll av spillfilenes integritet under Installerte filer. Det kan også fjerne andre mods. Behold eventuell gammel sikkerhetsmappe separat før ny installasjon.
-- Unity Addressables kan kontrollere pakkens CRC. Dette, æøåÆØÅ, knappesymboler og tekstbredde må testes i spillet. [Meld feil](https://github.com/mortelil/lil-gator-game-norsk/issues/new/choose) med spillversjon og sted.
+Testutgave uten garanti. Kontroller tekstbredde, bokstaver og språkbytte i selve spillet. Rettighetene til spillet og originalverket tilhører deres respektive eiere. Se LICENSE.
 
 ## Bidrag og rettigheter
 
-Se [bidragsveiledningen](CONTRIBUTING.md) og [språkguiden](TRANSLATION_GUIDE.md) i repoet.
-Spillet og originalteksten tilhører sine respektive rettighetshavere. Oversettelsen er en bearbeidelse. [MIT og CC0](LICENSE) omfatter kun egne rettigheter og gir ingen ytterligere rettigheter til originalverket. Se [Steam-avtalen, særlig punkt 2.G](https://store.steampowered.com/subscriber_agreement/) og [Playtonics nettstedvilkår](https://www.playtonicgames.com/terms-of-use/), som gjelder nettsiden. [UnityPy 1.25.4](https://pypi.org/project/UnityPy/1.25.4/) er MIT-lisensiert og installeres separat. Prosjektet leveres uten garanti. Ansvar fraskrives så langt gjeldende lov tillater.
+[Meld feil](https://github.com/mortelil/lil-gator-game-norsk/issues/new/choose) · [Bidra](CONTRIBUTING.md) · [Språkguide](TRANSLATION_GUIDE.md) · [Bygg og test](sprakvalg/BYGG-OG-TEST.md)
+
+Dette er en uoffisiell fanoversettelse. [MIT og CC0](LICENSE) gjelder kun egne rettigheter og gir ingen ytterligere rettigheter til originalspillet eller originalteksten. Se [Steam-avtalen](https://store.steampowered.com/subscriber_agreement/) og [Playtonics nettstedvilkår](https://www.playtonicgames.com/terms-of-use/). BepInEx og [UnityPy](https://pypi.org/project/UnityPy/1.25.4/) installeres separat. Ansvar fraskrives så langt gjeldende lov tillater.
