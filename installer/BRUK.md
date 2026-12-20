@@ -1,6 +1,10 @@
 # Lil Gator Game på norsk – grafisk installatør v0.3.1
 
-Dette er en forhåndsutgave for Steam-bygg 22215268, Windows x64 og Windows-utgaven via Proton på Linux. Programmet installerer den samme språkmodden som v0.2.0. Vanlig spilløkt med grafikk på Windows og Steam Deck er ikke ferdig testet.
+Vi anbefaler installatøren for å installere, oppdatere og fjerne norsk. BepInEx og oversettelsen følger med.
+
+[Last ned for Windows](https://github.com/mortelil/lil-gator-game-norsk/releases/download/v0.3.1/lil-gator-game-norsk-v0.3.1-windows-x64.zip) · [Last ned for Linux / Proton](https://github.com/mortelil/lil-gator-game-norsk/releases/download/v0.3.1/lil-gator-game-norsk-v0.3.1-linux-x64.tar.gz)
+
+Pakken er for Steam-bygg 22215268, Windows x64 og Windows-utgaven via Proton på Linux. Programmet installerer den samme språkmodden som v0.2.0. Vanlig spilløkt med grafikk på Windows og Steam Deck er ikke ferdig testet.
 
 ## Åpne programmet
 

@@ -1,10 +1,14 @@
-# Lil Gator Game – Norsk bokmål
+# Lil Gator Game – manuell installasjon av norsk bokmål
+
+**Vi anbefaler den grafiske installatøren**, som inkluderer BepInEx og oversettelsen: [last ned og følg veiledningen](https://github.com/mortelil/lil-gator-game-norsk/blob/main/installer/BRUK.md).
+
+Trinnene nedenfor er for ZIP-en med **kun oversettelsen**, hvis du ønsker å sette opp BepInEx selv eller allerede har et kompatibelt oppsett.
 
 Uoffisiell språkmod for Steam-bygg 22215268 (Windows x64, også via Proton). Krever en ren spillkopi og BepInEx 5 for Mono. Ingen spillfiler følger med. Verktøyet leser originalpakken og bruker en separat norsk tabell i minnet.
 
 ## Før du installerer
 
-Lukk spillet. I Steam, høyreklikk på spillet og velg Egenskaper → Installerte filer → Bla gjennom. Bruk mappen der Lil Gator Game.exe ligger. Ta vare på eventuelle eksisterende modfiler og startalternativer.
+Lukk spillet. I Steam, høyreklikk på spillet og velg Behandle → Bla igjennom lokale filer. Bruk mappen der Lil Gator Game.exe ligger. Ta vare på eventuelle eksisterende modfiler og startalternativer.
 
 ## Windows
 

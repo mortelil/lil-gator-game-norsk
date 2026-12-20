@@ -1,5 +1,11 @@
 # Endringer
 
+## v0.3.1 – grafisk installatør for Windows og Linux
+
+Anbefalt installasjon med BepInEx og oversettelsen i én pakke. Programmet finner Steam-spillet og tilbyr installasjon, oppdatering og fjerning. En separat ZIP med kun oversettelsen er også tilgjengelig. Språkinnholdet er det samme som i v0.2.0.
+
+Pakkene pakkes ut til `LilGatorGame-Norsk`. Større standardvindu og tilpasset høyde gir plass til hele Proton-veiledningen også med større skrift.
+
 ## v0.2.0 – forhåndsutgave med eget språkvalg
 
 Norsk bokmål kan velges ved siden av alle seks originalspråkene. BepInEx 5 laster oversettelsen i minnet. Avinstaller v0.1.0 før overgang.

@@ -2,7 +2,7 @@ name: Installer Windows og Linux
 on:
   workflow_dispatch:
   push:
-    branches: [feature/felles-installer]
+    branches: [main, feature/felles-installer]
     paths: ['installer/**', '.github/workflows/installer.yml', 'patch.json', 'sprakvalg/LES-MEG.md', 'LICENSE']
   pull_request:
     paths: ['installer/**', '.github/workflows/installer.yml']
