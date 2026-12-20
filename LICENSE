@@ -8,6 +8,6 @@ Du kan installere og bruke oversettelsen til egen spilling. Det gis ingen genere
 
 Oversettelsen leveres uten garanti. Så langt gjeldende lov tillater det, fraskriver vi oss ansvar for skade eller tap ved bruk, inkludert tap av lagrede spill.
 
-Selve installatørkoden i installer/ har MIT-lisens, se installer/LICENSE.txt.
+Selve installatørkoden i installer/ har MIT-lisens, se https://github.com/mortelil/spill-pa-norsk-installer/blob/v0.1.0/LICENSE.
 Medfølgende tredjepartsbiblioteker beholder sine egne lisenser og er ikke
 underlagt begrensningen på videre distribusjon av oversettelsen.

@@ -1,8 +1,8 @@
 # Lil Gator Game på norsk
 
-**Last ned installatøren (anbefalt): [Windows](https://github.com/mortelil/lil-gator-game-norsk/releases/download/v0.3.1/lil-gator-game-norsk-v0.3.1-windows-x64.zip) · [Linux / Proton](https://github.com/mortelil/lil-gator-game-norsk/releases/download/v0.3.1/lil-gator-game-norsk-v0.3.1-linux-x64.tar.gz)**
+**Last ned installatøren (anbefalt): [Windows](https://github.com/mortelil/lil-gator-game-norsk/releases/download/v0.3.2/lil-gator-game-norsk-v0.3.2-windows-x64.zip) · [Linux / Proton](https://github.com/mortelil/lil-gator-game-norsk/releases/download/v0.3.2/lil-gator-game-norsk-v0.3.2-linux-x64.tar.gz)**
 
-[Installasjonsveiledning](installer/BRUK.md) · [Kun oversettelsen](https://github.com/mortelil/lil-gator-game-norsk/releases/download/v0.3.1/lil-gator-game-norsk-v0.3.1-kun-oversettelsen.zip) · [Alle spill](https://github.com/mortelil/spill-pa-norsk)
+[Installasjonsveiledning](installer/BRUK.md) · [Kun oversettelsen](https://github.com/mortelil/lil-gator-game-norsk/releases/download/v0.3.2/lil-gator-game-norsk-v0.3.2-kun-oversettelsen.zip) · [Alle spill](https://github.com/mortelil/spill-pa-norsk)
 
 Spill med norske samtaler, oppdrag og menyer. Du kan bytte språk mens du spiller.
 
@@ -25,7 +25,7 @@ Linux-pakken krever glibc 2.35 eller nyere. Installatøren er prøvd på Linux; 
 
 ## Har du allerede BepInEx?
 
-Du kan bruke [ZIP-en med kun oversettelsen](https://github.com/mortelil/lil-gator-game-norsk/releases/download/v0.3.1/lil-gator-game-norsk-v0.3.1-kun-oversettelsen.zip) og følge [manuell installasjon](sprakvalg/LES-MEG.md). Denne pakken inneholder ikke BepInEx eller installatøren.
+Du kan bruke [ZIP-en med kun oversettelsen](https://github.com/mortelil/lil-gator-game-norsk/releases/download/v0.3.2/lil-gator-game-norsk-v0.3.2-kun-oversettelsen.zip) og følge [manuell installasjon](sprakvalg/LES-MEG.md). Denne pakken inneholder ikke BepInEx eller installatøren.
 
 ## Hjelp og bidrag
 
@@ -34,3 +34,5 @@ Du kan bruke [ZIP-en med kun oversettelsen](https://github.com/mortelil/lil-gato
 Uoffisiell fanoversettelse. [Rettigheter og ansvar](LICENSE)
 
 For utviklere: [bygging og arkitektur](installer/README.md) · [teststatus](installer/TESTRESULTATER.md).
+
+Installatøren vedlikeholdes i [Spill på norsk – felles installatør](https://github.com/mortelil/spill-pa-norsk-installer). Ferdige nedlastinger for dette spillet ligger i lenkene øverst.

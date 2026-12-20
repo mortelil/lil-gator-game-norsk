@@ -27,3 +27,6 @@
 !/.github/workflows/
 !/.github/workflows/*.yml
 !/.gitattributes
+
+!/.gitmodules
+!/installer/shared/
