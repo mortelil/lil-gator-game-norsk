@@ -20,3 +20,9 @@ Spill med norske samtaler, oppdrag og menyer. Du kan bytte språk mens du spille
 [Meld en feil](https://github.com/mortelil/lil-gator-game-norsk/issues/new/choose) · [Foreslå en rettelse](CONTRIBUTING.md) · [Språkguide](TRANSLATION_GUIDE.md)
 
 Uoffisiell fanoversettelse. [Rettigheter og ansvar](LICENSE)
+
+## Grafisk installatør under testing
+
+En felles installatør for Windows og Linux utvikles i `installer/`, med Lil Gator Game som første spill. Den finner Steam-mapper, kontrollerer spillfilene og tilbyr installasjon, oppdatering og fjerning. Det bygges også en separat ZIP med kun oversettelsen.
+
+Se [brukerveiledningen](installer/BRUK.md), [bygging og arkitektur](installer/README.md) og [teststatus](installer/TESTRESULTATER.md). Windows- og Linux-bygg testes i GitHub Actions. Dette erstatter ikke manuell spilltesting på de aktuelle plattformene. Den publiserte v0.2.0-pakken over er fortsatt tilgjengelig.

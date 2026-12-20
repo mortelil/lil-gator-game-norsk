@@ -31,6 +31,6 @@ En vanlig filfeil under installasjon rulles tilbake. Ved strømbrudd eller tvung
 
 ## Rettigheter
 
-Se licenses/, sources/ og THIRD-PARTY-NOTICES.txt i pakken. Bibliotekene beholder sine egne lisenser. UnityDoorstop-kildekoden følger med. Installasjonsprogrammets Python-kildekode ligger i installer/ i GitHub-prosjektet.
+Se licenses/, sources/ og THIRD-PARTY-NOTICES.txt i pakken. Bibliotekene beholder sine egne lisenser. UnityDoorstop-kildekoden følger med. Qt/PySide6-kildekode og installatørkoden tilbys i den separate nedlastingen gui-kilder.zip. Denne trengs ikke for å kjøre programmet. Installasjonsprogrammets Python-kildekode ligger også i installer/ i GitHub-prosjektet.
 
 https://github.com/mortelil/lil-gator-game-norsk

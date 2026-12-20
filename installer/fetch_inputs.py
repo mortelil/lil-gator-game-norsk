@@ -3,8 +3,8 @@ from pathlib import Path
 import hashlib,json,urllib.request
 ROOT=Path(__file__).resolve().parent
 
-def fetch():
-    entries=json.loads((ROOT/'inputs.lock.json').read_text())
+def fetch(lock='inputs.lock.json'):
+    entries=json.loads((ROOT/lock).read_text(encoding='utf-8'))
     cache=ROOT/'inputs'; cache.mkdir(exist_ok=True)
     for item in entries:
         p=cache/item['name']
